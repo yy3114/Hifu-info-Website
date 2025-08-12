@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>攝護腺癌治療：海福刀與海神刀 互動式介紹</title>
+    <style>
+        /* --- 全局樣式 --- */
+        body {
+            font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+            font-size: 15px; /* 縮小基礎字體大小 */
+            line-height: 1.75; /* 配合新字體微調行高 */
+            color: #333;
+            background-color: #f4f7f9;
+            margin: 0;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 95%;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 25px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* --- 頁首 --- */
+        header {
+            text-align: center;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: #0056b3;
+            font-size: 2.3em;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        header p {
+            font-size: 1.1em;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        /* --- 互動式導覽列 (美化後) --- */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .nav-button {
+            background: linear-gradient(to bottom, #ffffff, #f0f2f5);
+            border: 1px solid #d9dcdf;
+            color: #3a3a3a;
+            padding: 9px 20px;
+            border-radius: 50px; /* 膠囊形狀 */
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            outline: none;
+            text-decoration: none;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            border-color: #c0c8d1;
+        }
+
+        .nav-button.active {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+            transform: translateY(0);
+        }
+        
+        /* --- 內容區塊 --- */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #0056b3;
+            border-left: 5px solid #007bff;
+            padding-left: 15px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            color: #0069d9;
+            margin-top: 30px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        /* --- 列表樣式 --- */
+        ul { list-style-type: none; padding-left: 0; }
+        ul li {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 12px 18px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            position: relative;
+            padding-left: 45px;
+        }
+        ul li::before {
+            font-weight: bold;
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2em;
+        }
+        
+        .advantages-list li { border-left: 3px solid #28a745; }
+        .advantages-list li::before { content: '✔'; color: #28a745; }
+        .limitations-list li { border-left: 3px solid #dc3545; }
+        .limitations-list li::before { content: '❌'; color: #dc3545; }
+        .features-list li { border-left: 3px solid #17a2b8; }
+        .features-list li::before { content: 'ⓘ'; color: #17a2b8; }
+        .care-list li { border-left: 3px solid #007bff; }
+        .care-list li::before { content: '✚'; color: #007bff; font-family: 'Courier New', Courier, monospace; }
+
+        /* --- 動畫 & 圖片區塊 --- */
+        .treatment-animation-container{position:relative;height:120px;background:#eaf5ff;border-radius:8px;margin:20px auto;display:flex;justify-content:center;align-items:center;overflow:hidden;border:1px solid #bde0ff}.prostate-body{width:150px;height:90px;background-color:#ffcdd2;border-radius:50%/60%;position:relative;animation:healProstate 5s infinite ease-in-out}.cancer-cell{position:absolute;width:12px;height:12px;background-color:#d32f2f;border-radius:50%;animation:fadeOutCancer 5s infinite ease-in-out}.cancer-cell:nth-child(1){top:30%;left:45%}.cancer-cell:nth-child(2){top:55%;left:30%;animation-delay:.1s}.cancer-cell:nth-child(3){top:40%;left:60%;animation-delay:-.1s}.treatment-wave{position:absolute;top:0;left:-10px;width:6px;height:100%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,235,59,.8),rgba(255,255,255,0));box-shadow:0 0 15px 5px #ffeb3b;animation:sweep 5s infinite ease-in-out}.animation-label{position:absolute;font-size:.9em;font-weight:700;padding:3px 8px;border-radius:4px;color:#555;background-color:rgba(255,255,255,.7)}.label-before{top:10px;left:15px}.label-after{bottom:10px;right:15px}
+        .hifu-image-container { margin: 25px 0; border-radius: 12px; padding: 5px; background: linear-gradient(45deg, #007bff, #17a2b8); box-shadow: 0 8px 20px rgba(0, 123, 255, 0.2); }
+        .hifu-image-container img { width: 100%; height: auto; display: block; border-radius: 8px; }
+
+        /* --- 表格與其他元件 --- */
+        .comparison-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .comparison-table th, .comparison-table td { border: 1px solid #dee2e6; padding: 12px; text-align: center; }
+        .comparison-table th { background-color: #007bff; color: white; font-weight: 600; }
+        .comparison-table td:first-child { font-weight: bold; text-align: left; background-color: #f8f9fa; }
+        .comparison-table tr:nth-child(even) { background-color: #f8f9fa; }
+        .comparison-table .highlight { background-color: #d1ecf1; font-weight: bold; color: #0c5460; }
+        
+        .checklist-item { display: flex; align-items: center; padding: 10px; border-radius: 5px; margin-bottom: 8px; background-color: #f8f9fa; border: 1px solid #e9ecef; }
+        .checklist-item input[type="checkbox"] { margin-right: 15px; width: 20px; height: 20px; cursor: pointer; }
+        .disclaimer { background-color: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 15px; border-radius: 8px; margin-top: 20px; font-weight: bold; }
+        .source-note { font-size: 0.85em; color: #777; font-style: italic; text-align: right; margin-top: 20px;}
+
+        /* --- 頁尾 --- */
+        footer { text-align: center; margin-top: 20px; padding: 20px; font-size: 0.9em; color: #666; }
+
+        /* --- 動畫 Keyframes --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes sweep{0%{left:-10px}to{left:100%}}
+        @keyframes healProstate{0%,40%{background-color:#ffcdd2}60%,to{background-color:#f8bbd0}}
+        @keyframes fadeOutCancer{0%,45%{opacity:1;transform:scale(1)}55%,to{opacity:0;transform:scale(.5)}}
+        
+        /* --- 響應式設計 --- */
+        @media (max-width: 768px) {
+            body { font-size: 14px; } /* 手機版字體再小一點 */
+            header h1 { font-size: 1.8em; }
+            h2 { font-size: 1.5em; }
+            h3 { font-size: 1.2em; }
+            .nav-button { padding: 8px 16px; font-size: 0.9em;}
+            .container { padding: 20px; }
+            .comparison-table th, .comparison-table td { font-size: 0.9em; padding: 8px; }
+        }
+         @media (max-width: 480px) {
+            .nav-button { font-size: 0.85em; padding: 8px 12px; gap: 8px;}
+         }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>攝護腺癌治療：<br>海福刀與海神刀</h1>
+            <p>了解一種非侵入性的攝護腺癌治療新選擇</p>
+        </header>
+
+        <nav>
+            <button class="nav-button active" data-target="what-is-hifu">什麼是海福刀？</button>
+            <button class="nav-button" data-target="benefits">治療優勢</button>
+            <button class="nav-button" data-target="limitations">海福刀的侷限</button>
+            <button class="nav-button" data-target="candidates">誰適合治療？</button>
+            <button class="nav-button" data-target="comparison">治療方式比較</button>
+            <button class="nav-button" data-target="haishen-dao">海神刀：進階版HIFU</button>
+            <button class="nav-button" data-target="post-op-care">術後追蹤與照護</button>
+            <button class="nav-button" data-target="faq">常見問題</button>
+        </nav>
+
+        <main>
+            <!-- 內容區塊 1: 什麼是海福刀？ -->
+            <section id="what-is-hifu" class="content-section active">
+                 <h2>什麼是海福刀 (HIFU)？</h2>
+                <p>海福刀 (HIFU) 的全名是「高強度聚焦超音波」(High-Intensity Focused Ultrasound)。它並不是一把真的「刀」，而是一種無創的消融治療技術。首先，您可以透過下方的簡易動畫了解其治療概念：</p>
+                <div class="treatment-animation-container">
+                    <div class="animation-label label-before">治療前</div><div class="prostate-body"><div class="cancer-cell"></div><div class="cancer-cell"></div><div class="cancer-cell"></div></div><div class="treatment-wave"></div><div class="animation-label label-after">治療後</div>
+                </div>
+                <p><strong>治療原理：</strong> 如下圖所示，海福刀是利用一個經由直腸放置的超音波探頭，將數百束低能量超音波精準地聚焦在攝護腺病灶上。焦點處能量瞬間升高至高溫，使癌細胞壞死（消融）以達到治療目的。圖中也展示了實際執行的海福刀儀器，醫師可透過即時影像監控，進行極為精準的治療。</p>
+                <div class="hifu-image-container">
+                    <img src="https://i.postimg.cc/9fFZ6bS0/Collage-2025-08-12-22-42-48.jpg" alt="海福刀治療原理與設備示意圖，左側為治療原理，右側為Focal One海福刀儀器實機照片">
+                </div>
+            </section>
+
+            <!-- 內容區塊 2: 治療優勢 -->
+            <section id="benefits" class="content-section">
+                <h2>海福刀的治療優勢</h2>
+                <ul class="advantages-list">
+                    <li><strong>無創治療，無傷口</strong>：治療經由直腸進行，體表沒有任何傷口，減少感染風險。</li>
+                    <li><strong>出血量極少，恢復快</strong>：相較於傳統手術，幾乎不出血，通常術後1-2天即可出院。</li>
+                    <li><strong>副作用較低</strong>：精準定位，能有效保護攝護腺周邊的神經血管，降低術後尿失禁和勃起功能障礙的機率。</li>
+                    <li><strong>可重複治療</strong>：若未來癌症復發，海福刀治療可再次進行，也不影響後續選擇手術或放療等其他治療方式。</li>
+                    <li><strong>無輻射線</strong>：治療過程不使用任何游離輻射，對身體無長期輻射影響。</li>
+                </ul>
+            </section>
+
+            <!-- 內容區塊 3: 海福刀的侷限 -->
+            <section id="limitations" class="content-section">
+                 <h2>海福刀的侷限與潛在缺點</h2>
+                <p>儘管海福刀是一項優良的技術，但它並非完美無缺，也不是適合所有患者。了解其侷限性同樣重要：</p>
+                <ul class="limitations-list">
+                    <li><strong>適用對象嚴格</strong>：主要適用於早期、尚未擴散的「局限性」攝護腺癌。對於已侵犯到周邊組織或遠端轉移的癌症，效果有限。</li>
+                    <li><strong>攝護腺條件限制</strong>：過大的攝護腺（通常大於40-50克）可能增加治療時間與困難度。此外，攝護腺內若有嚴重鈣化點，可能會阻擋或干擾超音波能量傳遞。</li>
+                    <li><strong>費用考量</strong>：目前健保大多不給付海福刀的治療費用，患者需要自費，是一筆不小的開銷。</li>
+                    <li><strong>操作者技術依賴性高</strong>：治療成效與醫師操作的經驗及判讀影像的準確度有極大關聯。</li>
+                    <li><strong>長期追蹤數據</strong>：相較於有數十年歷史的根除性手術與放射治療，海福刀的超長期（15-20年以上）的療效追蹤數據仍在持續累積中。</li>
+                </ul>
+                <div class="disclaimer"><strong>提醒：</strong>任何治療都有其風險與限制。請務必與您的醫師深入討論，共同決定最適合您的治療方案。</div>
+            </section>
+
+            <!-- 內容區塊 4: 誰適合治療？ -->
+            <section id="candidates" class="content-section">
+                <h2>誰是可能的合適人選？</h2>
+                <p>海福刀主要適用於早期、局限性的攝護腺癌患者。以下是一個初步的自我評估清單，您可以勾選看看：</p>
+                <div class="checklist-item"><input type="checkbox" id="chk1"><label for="chk1">經切片確診為攝護腺癌。</label></div>
+                <div class="checklist-item"><input type="checkbox" id="chk2"><label for="chk2">癌症仍侷限在攝護腺包膜內（臨床分期 T1-T2）。</label></div>
+                <div class="checklist-item"><input type="checkbox" id="chk3"><label for="chk3">格里森分數 (Gleason Score) 通常建議為 7分(含)以下。</label></div>
+                <div class="checklist-item"><input type="checkbox" id="chk4"><label for="chk4">攝護腺特異性抗原 (PSA) 指數通常建議在 15-20 ng/mL 以下。</label></div>
+                <div class="checklist-item"><input type="checkbox" id="chk5"><label for="chk5">不適合或不願意接受傳統根除性手術或放射線治療的患者。</label></div>
+                <div class="disclaimer"><strong>重要提醒：</strong>這只是一個初步的自我評估，不能取代專業醫療診斷。每位患者的狀況都不同，最終是否適合海福刀治療，<strong>請務必諮詢專業的泌尿科醫師</strong>，並進行詳細的影像學及病理學評估。</div>
+            </section>
+
+            <!-- 內容區塊 5: 治療方式比較 -->
+            <section id="comparison" class="content-section">
+                 <h2>主要治療方式比較</h2>
+                <p>以下是針對局限性攝護腺癌，海福刀與其他主要治療方式的簡要比較：</p>
+                <table class="comparison-table">
+                    <thead><tr><th>比較項目</th><th class="highlight">海福刀 (HIFU)</th><th>根除性手術</th><th>放射線治療</th></tr></thead>
+                    <tbody><tr><td>侵入性</td><td class="highlight">無創 (經直腸)</td><td>高 (開放/腹腔鏡/達文西)</td><td>無創 (體外照射)</td></tr><tr><td>傷口</td><td class="highlight">無</td><td>有</td><td>無</td></tr><tr><td>住院天數</td><td class="highlight">約 1-2 天</td><td>約 5-7 天</td><td>不需住院 (門診治療)</td></tr><tr><td>恢復期</td><td class="highlight">短</td><td>較長</td><td>治療期間可能疲憊</td></tr><tr><td>主要副作用</td><td class="highlight">短期排尿不適</td><td>尿失禁、勃起功能障礙風險較高</td><td>直腸/膀胱炎、勃起功能障礙</td></tr><tr><td>重複治療性</td><td class="highlight">可</td><td>困難</td><td>困難</td></tr></tbody>
+                </table>
+            </section>
+            
+            <!-- 內容區塊 6: 海神刀 -->
+            <section id="haishen-dao" class="content-section">
+                 <h2>海神刀 (HIFUsion)：進階版HIFU</h2>
+                <p>「海神刀」是近期備受矚目的攝護腺癌治療新技術，可視為海福刀的進化版，它搭載了人工智慧及機器手臂，讓治療更加精準。</p>
+                <h3>海神刀 vs. 海福刀</h3>
+                <p>一般常聽到的「海福刀」是利用高能聚焦超音波來治療攝護腺癌。而海神刀（英文為 HIFUsion）的不同之處，在於它結合了<strong>高解析度MRI融合影像</strong>、<strong>3D影像</strong>與<strong>即時超音波影像</strong>。這些新技術的加入，幫助醫師在治療時能更清晰、準確地辨識癌細胞的位置，因此也被稱為「進化版的海福刀」。</p>
+                <h3>海神刀的臨床特點</h3>
+                <ul class="features-list">
+                    <li><strong>無創治療</strong>：只需將超音波探頭置入體內，無需外科手術切口。</li>
+                    <li><strong>精準聚焦</strong>：3D影像系統導航，能精準打擊病變組織，同時最大限度保留正常攝護腺功能。</li>
+                    <li><strong>低併發症風險</strong>：術後尿失禁、勃起障礙等併發症風險極低，有助維持與治療前相同的生活品質。</li>
+                    <li><strong>術後恢復快</strong>：療程對攝護腺周邊損傷極小，大多數患者術後只需在醫院觀察1-2天即可返家。</li>
+                </ul>
+                <p class="source-note">部分內容參考自「手術一起GO」網站資訊</p>
+            </section>
+            
+            <!-- 內容區塊 7: 術後追蹤與照護 -->
+            <section id="post-op-care" class="content-section">
+                <h2>術後追蹤與照護</h2>
+                <p>海福刀/海神刀治療後的追蹤至關重要，它能幫助您和醫師確認治療效果，並及時發現任何變化。其中，<strong>攝護腺特異性抗原 (PSA)</strong> 是最核心的監測指標。</p>
+
+                <h3>如何追蹤PSA指數？</h3>
+                <p>治療後，被消融的攝護腺組織會停止分泌PSA，因此血液中的PSA指數會顯著下降。這個過程需要時間，醫師會為您安排定期的抽血檢查。</p>
+                <ul class="care-list">
+                    <li><strong>尋找PSA最低點 (Nadir)</strong>：術後3-6個月內，PSA指數會降至一個最低點，稱為「Nadir」。這個數值將成為您個人化的新基準線，代表治療成功的狀態。</li>
+                    <li><strong>常規追蹤時程</strong>：一般建議術後第1、3、6個月進行檢測，之後每半年追蹤一次，持續數年。您的醫師會根據您的狀況制定專屬的追蹤計畫。</li>
+                    <li><strong>判讀PSA變化</strong>：如果PSA指數在達到最低點後，維持穩定或緩慢下降，代表治療效果良好。若指數出現持續、明顯的上升（例如從最低點上升超過2 ng/mL），則可能為「生化復發」的警訊，需進一步檢查。</li>
+                </ul>
+                <p><strong>重要觀念</strong>：PSA指數上升不等於癌症全面復發，但它提醒我們需要提高警覺。海福刀治療的一大優勢是，若發生局部復發，仍有機會進行二次治療或其他補救性治療。</p>
+
+                <h3>術後生活照護指南</h3>
+                <p>除了定期追蹤PSA，良好的生活照護也能幫助您更快恢復：</p>
+                <ul class="care-list">
+                    <li><strong>預防感染</strong>：遵照醫囑按時服用抗生素等藥物。</li>
+                    <li><strong>避免劇烈活動</strong>：術後一個月內避免提重物、劇烈運動，讓身體有充分的休養時間。</li>
+                    <li><strong>注意飲食</strong>：短期內可選擇流質或半流質等易消化的食物，多補充蛋白質。戒菸戒酒有助於恢復。</li>
+                    <li><strong>親密關係</strong>：術後短期內應避免性行為，待醫師評估恢復狀況後即可逐漸恢復。多數患者的性功能在術後數月內會逐步恢復。</li>
+                </ul>
+                <div class="disclaimer"><strong>請務必遵循您的主治醫師所安排的追蹤計畫與術後指示。</strong></div>
+            </section>
+
+            <!-- 內容區塊 8: 常見問題 -->
+            <section id="faq" class="content-section">
+                 <h2>常見問題 (FAQ)</h2>
+                <h3>Q1: 海福刀/海神刀治療會痛嗎？</h3>
+                <p>治療全程在麻醉下進行（通常是全身或半身麻醉），所以過程中您不會感到任何疼痛。術後可能會有些許會陰部或下腹部的悶脹感，但通常可以透過藥物有效控制。</p>
+                <h3>Q2: 整個治療過程需要多久時間？</h3>
+                <p>傳統海福刀約需 2 到 4 小時。而進階版的海神刀由於有AI輔助，治療時間可縮短至 1 到 1.5 小時。</p>
+                <h3>Q3: 治療有哪些潛在風險？</h3>
+                <p>雖然風險較低，但仍可能發生。最常見的是術後短期的排尿困難，需要暫時放置導尿管。其他可能的風險包括尿道狹窄、尿失禁、勃起功能障礙等，但其發生率相較傳統手術為低。您的主治醫師會在術前詳細說明。</p>
+                <h3>Q4: 健保有給付嗎？</h3>
+                <p>截至目前，台灣健保尚未完全給付海福刀或海神刀的治療費用，大部分屬於自費項目。不過，部分醫療險或實支實付保險可能可以涵蓋部分支出，建議諮詢您的保險公司與就診醫院。</p>
+            </section>
+        </main>
+        
+        <footer>
+            <p>本網頁資訊僅供參考，不能取代專業醫師的診斷與治療建議。若有任何醫療問題，請諮詢您的泌尿科醫師。</p>
+            <p>&copy; 2024 醫療資訊衛教</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navButtons = document.querySelectorAll('.nav-button');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault(); // 防止點擊時頁面跳動
+                    // 獲取目標內容的 ID
+                    const targetId = button.getAttribute('data-target');
+                    const targetSection = document.getElementById(targetId);
+
+                    // 移除所有按鈕的 'active' class
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    // 為點擊的按鈕添加 'active' class
+                    button.classList.add('active');
+
+                    // 隱藏所有內容區塊
+                    contentSections.forEach(section => section.classList.remove('active'));
+                    // 顯示目標內容區塊
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
